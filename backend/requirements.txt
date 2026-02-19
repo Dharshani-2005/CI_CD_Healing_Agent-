@@ -1,0 +1,16 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+python-multipart==0.0.6
+gitpython==3.1.40
+docker==7.0.0
+pydantic==2.5.0
+httpx==0.25.1
+openai==1.12.0
+anthropic==0.18.1
+python-dotenv==1.0.0
+redis==5.0.1
+junitparser==3.1.0
+astroid==3.0.1
+pylint==3.0.2
+autopep8==2.0.4
+black==24.1.1

@@ -1,0 +1,29 @@
+{
+  "job_id": "fcf62e0e",
+  "timestamp": "2026-02-19T21:25:44.716254",
+  "overall_status": "FAILED",
+  "score": {
+    "base_score": 100,
+    "speed_bonus": 10,
+    "efficiency_penalty": 0,
+    "bonus_points": [
+      {
+        "reason": "Completed in under 5 minutes",
+        "points": 10
+      }
+    ],
+    "penalty_points": [],
+    "final_score": 110
+  },
+  "summary": {
+    "iterations": 3,
+    "fixes_applied": 3,
+    "branch": null,
+    "success": false
+  },
+  "recommendations": [
+    "Consider simplifying code structure for better AI analysis",
+    "Add missing dependencies to requirements.txt",
+    "Use a code formatter like Black to maintain consistent style"
+  ]
+}

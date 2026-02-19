@@ -1,0 +1,35 @@
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip install --no-cache-dir \
+    pytest \
+    pytest-cov \
+    black \
+    autopep8 \
+    pylint \
+    mypy \
+    bandit \
+    flake8 \
+    isort
+
+# Create workspace directory
+WORKDIR /workspace
+
+# Set resource limits
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Create non-root user
+RUN useradd -m -u 1000 appuser && \
+    chown -R appuser:appuser /workspace
+
+USER appuser
+
+# Default command
+CMD ["/bin/bash"]

@@ -1,0 +1,39 @@
+{
+  "job_id": "2e3219a9",
+  "status": "failed",
+  "created_at": "2026-02-19T21:59:45.995504",
+  "updated_at": "2026-02-19T21:59:49.361172",
+  "github_url": "https://github.com/example/project",
+  "team_name": "RIFT ORGANISERS",
+  "team_leader": "Saiyam Kumar",
+  "retry_limit": 5,
+  "result": {
+    "job_id": "2e3219a9",
+    "timestamp": "2026-02-19T21:59:49.309927",
+    "overall_status": "FAILED",
+    "score": {
+      "base_score": 100,
+      "speed_bonus": 10,
+      "efficiency_penalty": 0,
+      "bonus_points": [
+        {
+          "reason": "Completed in under 5 minutes",
+          "points": 10
+        }
+      ],
+      "penalty_points": [],
+      "final_score": 110
+    },
+    "summary": {
+      "iterations": 3,
+      "fixes_applied": 3,
+      "branch": null,
+      "success": false
+    },
+    "recommendations": [
+      "Consider simplifying code structure for better AI analysis",
+      "Add missing dependencies to requirements.txt",
+      "Use a code formatter like Black to maintain consistent style"
+    ]
+  }
+}
