@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Test - RIFT 2026</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #2196F3;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .loading {
+            color: #FF9800;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .endpoint {
+            background: #e3f2fd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 RIFT 2026 - Backend API Test</h1>
+        
+        <div class="test-section">
+            <h2>Backend Status</h2>
+            <p id="backend-status" class="loading">Testing...</p>
+            <button onclick="testBackend()">Test Backend</button>
+        </div>
+
+        <div class="test-section">
+            <h2>API Endpoints</h2>
+            <div class="endpoint">
+                <strong>GET /</strong> - Service Information
+                <button onclick="testEndpoint('/')">Test</button>
+                <pre id="result-root"></pre>
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET /api/jobs</strong> - Get All Jobs
+                <button onclick="testEndpoint('/api/jobs')">Test</button>
+                <pre id="result-jobs"></pre>
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET /api/metrics</strong> - Get Metrics
+                <button onclick="testEndpoint('/api/metrics')">Test</button>
+                <pre id="result-metrics"></pre>
+            </div>
+            
+            <div class="endpoint">
+                <strong>GET /api/storage-stats</strong> - Storage Statistics
+                <button onclick="testEndpoint('/api/storage-stats')">Test</button>
+                <pre id="result-storage"></pre>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Frontend Status</h2>
+            <p id="frontend-status" class="loading">Testing...</p>
+            <button onclick="testFrontend()">Test Frontend</button>
+            <a href="http://localhost:3000" target="_blank">
+                <button>Open Frontend</button>
+            </a>
+        </div>
+
+        <div class="test-section">
+            <h2>Quick Actions</h2>
+            <a href="http://localhost:8000/docs" target="_blank">
+                <button>Open API Docs</button>
+            </a>
+            <a href="http://localhost:3000" target="_blank">
+                <button>Open Dashboard</button>
+            </a>
+            <button onclick="testAll()">Test All Endpoints</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        const FRONTEND_URL = 'http://localhost:3000';
+
+        async function testBackend() {
+            const statusEl = document.getElementById('backend-status');
+            statusEl.className = 'loading';
+            statusEl.textContent = 'Testing backend...';
+            
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    statusEl.className = 'success';
+                    statusEl.innerHTML = `
+                        ✅ Backend is WORKING!<br>
+                        Service: ${data.service}<br>
+                        Version: ${data.version}<br>
+                        Status: ${data.status}<br>
+                        LLM Enabled: ${data.llm_enabled}
+                    `;
+                } else {
+                    throw new Error('Backend returned error');
+                }
+            } catch (error) {
+                statusEl.className = 'error';
+                statusEl.innerHTML = `
+                    ❌ Backend is NOT responding<br>
+                    Error: ${error.message}<br>
+                    Make sure Docker containers are running!
+                `;
+            }
+        }
+
+        async function testFrontend() {
+            const statusEl = document.getElementById('frontend-status');
+            statusEl.className = 'loading';
+            statusEl.textContent = 'Testing frontend...';
+            
+            try {
+                const response = await fetch(FRONTEND_URL);
+                
+                if (response.ok) {
+                    statusEl.className = 'success';
+                    statusEl.innerHTML = `
+                        ✅ Frontend is WORKING!<br>
+                        Status: ${response.status} ${response.statusText}<br>
+                        <a href="${FRONTEND_URL}" target="_blank">Click here to open</a>
+                    `;
+                } else {
+                    throw new Error('Frontend returned error');
+                }
+            } catch (error) {
+                statusEl.className = 'error';
+                statusEl.innerHTML = `
+                    ❌ Frontend is NOT responding<br>
+                    Error: ${error.message}<br>
+                    Make sure Docker containers are running!
+                `;
+            }
+        }
+
+        async function testEndpoint(endpoint) {
+            const resultId = 'result-' + endpoint.replace(/\//g, '-').replace(/^-/, '');
+            const resultEl = document.getElementById(resultId);
+            
+            if (!resultEl) {
+                const cleanEndpoint = endpoint.split('/').pop() || 'root';
+                const el = document.getElementById('result-' + cleanEndpoint);
+                if (el) {
+                    el.textContent = 'Testing...';
+                    
+                    try {
+                        const response = await fetch(API_URL + endpoint);
+                        const data = await response.json();
+                        el.textContent = JSON.stringify(data, null, 2);
+                    } catch (error) {
+                        el.textContent = 'Error: ' + error.message;
+                    }
+                }
+                return;
+            }
+            
+            resultEl.textContent = 'Testing...';
+            
+            try {
+                const response = await fetch(API_URL + endpoint);
+                const data = await response.json();
+                resultEl.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultEl.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function testAll() {
+            await testBackend();
+            await testFrontend();
+            await testEndpoint('/');
+            await testEndpoint('/api/jobs');
+            await testEndpoint('/api/metrics');
+            await testEndpoint('/api/storage-stats');
+        }
+
+        // Auto-test on page load
+        window.onload = function() {
+            testBackend();
+            testFrontend();
+        };
+    </script>
+</body>
+</html>
