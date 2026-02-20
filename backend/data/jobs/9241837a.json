@@ -1,0 +1,39 @@
+{
+  "job_id": "9241837a",
+  "status": "failed",
+  "created_at": "2026-02-20T01:42:50.069102",
+  "updated_at": "2026-02-20T01:42:53.295006",
+  "github_url": "https://github.com/demo/repo",
+  "team_name": "Test Team",
+  "team_leader": "Test Leader",
+  "retry_limit": 3,
+  "result": {
+    "job_id": "9241837a",
+    "timestamp": "2026-02-20T01:42:53.277766",
+    "overall_status": "FAILED",
+    "score": {
+      "base_score": 100,
+      "speed_bonus": 10,
+      "efficiency_penalty": 0,
+      "bonus_points": [
+        {
+          "reason": "Completed in under 5 minutes",
+          "points": 10
+        }
+      ],
+      "penalty_points": [],
+      "final_score": 110
+    },
+    "summary": {
+      "iterations": 3,
+      "fixes_applied": 3,
+      "branch": null,
+      "success": false
+    },
+    "recommendations": [
+      "Consider simplifying code structure for better AI analysis",
+      "Add missing dependencies to requirements.txt",
+      "Use a code formatter like Black to maintain consistent style"
+    ]
+  }
+}

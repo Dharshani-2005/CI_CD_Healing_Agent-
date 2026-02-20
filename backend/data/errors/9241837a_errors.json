@@ -1,0 +1,38 @@
+[
+  {
+    "job_id": "9241837a",
+    "timestamp": "2026-02-20T01:42:51.118628",
+    "iteration": 1,
+    "type": "LINTING",
+    "file": "main.py",
+    "line": 45,
+    "message": "E501 line too long (92 > 79 characters)",
+    "llm_analysis": "E501 line too long (92 > 79 characters)",
+    "suggested_fix": "Apply code formatting",
+    "github_url": "https://github.com/demo/repo"
+  },
+  {
+    "job_id": "9241837a",
+    "timestamp": "2026-02-20T01:42:52.156881",
+    "iteration": 2,
+    "type": "IMPORT",
+    "file": "utils.py",
+    "line": 12,
+    "message": "ModuleNotFoundError: No module named 'requests'",
+    "llm_analysis": "ModuleNotFoundError: No module named 'requests'",
+    "suggested_fix": "Add missing import or install package",
+    "github_url": "https://github.com/demo/repo"
+  },
+  {
+    "job_id": "9241837a",
+    "timestamp": "2026-02-20T01:42:53.215182",
+    "iteration": 3,
+    "type": "SYNTAX",
+    "file": "config.py",
+    "line": 8,
+    "message": "SyntaxError: invalid syntax",
+    "llm_analysis": "SyntaxError: invalid syntax",
+    "suggested_fix": "Fix syntax error",
+    "github_url": "https://github.com/demo/repo"
+  }
+]
