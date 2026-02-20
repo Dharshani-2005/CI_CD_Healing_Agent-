@@ -18,7 +18,13 @@ class EvaluatorAgent:
         self.MAX_COMMITS = 20
         
     def calculate_score(self, results: Dict[str, Any]) -> Dict[str, Any]:
-        """Calculate final score based on performance metrics"""
+        """
+        RIFT 2026 Scoring Logic:
+        Base Score = 100
+        Speed Bonus = +10 if runtime < 5 minutes
+        Efficiency Penalty = −2 per commit over 20
+        Final Score = Base + Bonus − Penalty
+        """
         
         score_breakdown = {
             "base_score": self.BASE_SCORE,
@@ -29,43 +35,37 @@ class EvaluatorAgent:
             "final_score": self.BASE_SCORE
         }
         
-        # Calculate speed bonus
-        if "runtime_seconds" in results.get("metrics", {}):
-            runtime = results["metrics"]["runtime_seconds"]
-            if runtime < 300:  # 5 minutes
-                score_breakdown["speed_bonus"] = self.SPEED_BONUS
-                score_breakdown["bonus_points"].append({
-                    "reason": "Completed in under 5 minutes",
-                    "points": self.SPEED_BONUS
-                })
+        # RIFT 2026: Speed Bonus (+10 if < 5 minutes)
+        timeline = results.get("timeline", {})
+        runtime_seconds = timeline.get("runtime_seconds", 0)
+        runtime_minutes = runtime_seconds / 60
         
-        # Calculate efficiency penalty
-        total_commits = len(results.get("iterations", []))
-        if total_commits > self.MAX_COMMITS:
-            penalty = (total_commits - self.MAX_COMMITS) * self.EFFICIENCY_PENALTY
-            score_breakdown["efficiency_penalty"] = min(penalty, 30)  # Cap at 30 points
-            score_breakdown["penalty_points"].append({
-                "reason": f"Excessive commits ({total_commits})",
-                "points": -score_breakdown["efficiency_penalty"]
+        if runtime_minutes < 5:
+            score_breakdown["speed_bonus"] = self.SPEED_BONUS
+            score_breakdown["bonus_points"].append({
+                "reason": f"Completed in {runtime_minutes:.1f} minutes (< 5 min)",
+                "points": self.SPEED_BONUS
             })
         
-        # Calculate final score
+        # RIFT 2026: Efficiency Penalty (−2 per commit over 20)
+        total_commits = results.get("metrics", {}).get("total_commits", 0)
+        if total_commits > self.MAX_COMMITS:
+            excess_commits = total_commits - self.MAX_COMMITS
+            penalty = excess_commits * self.EFFICIENCY_PENALTY
+            score_breakdown["efficiency_penalty"] = penalty
+            score_breakdown["penalty_points"].append({
+                "reason": f"{excess_commits} commits over limit ({total_commits} total)",
+                "points": -penalty
+            })
+        
+        # RIFT 2026: Final Score Calculation
         final_score = (
             score_breakdown["base_score"] +
             score_breakdown["speed_bonus"] -
             score_breakdown["efficiency_penalty"]
         )
         
-        # Add quality bonuses
-        if results.get("success", False):
-            quality_bonus = self._calculate_quality_bonus(results)
-            score_breakdown["bonus_points"].append({
-                "reason": "Code quality metrics",
-                "points": quality_bonus
-            })
-            final_score += quality_bonus
-        
-        score_breakdown["final_score"] = max(0, final_score)  # Ensure non-negative
+        score_breakdown["final_score"] = max(0, final_score)
         
         return score_breakdown
     
